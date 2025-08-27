@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>hi</title>
+  <style>
+    :root { color-scheme: dark light; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      background: #0d0d0f;
+      color: #ffffff;
+      font: 800 18vw/1 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      letter-spacing: .02em;
+      user-select: none;
+    }
+    .hint {
+      position: fixed;
+      bottom: 1rem;
+      opacity: .7;
+      font: 500 14px/1.4 system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  hi
+  <audio id="snd" src= "https://cdn.discordapp.com/attachments/1410274447990194220/1410274486678196244/1.mp3?ex=68b06bf7&is=68af1a77&hm=580363747f460e7aac29ba5b54303217e1a6a4d1ec3fdbc77a3094df1b76e582&" preload="auto"></audio>
+  <div class="hint">SOS</div>
+  <script>
+    
+    const a = document.getElementById('snd');
+    a.muted = true;
+    a.play().then(() => {
+      setTimeout(() => a.muted = false, 200);
+    }).catch(() => {
+      
+      const once = () => { a.play(); document.removeEventListener('pointerdown', once); };
+      document.addEventListener('pointerdown', once, { once: true });
+    });
+  </script>
+</body>
+</html>
